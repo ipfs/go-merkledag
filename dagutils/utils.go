@@ -170,7 +170,7 @@ func (e *Editor) rmLink(ctx context.Context, root *dag.ProtoNode, path []string)
 
 	// search for node in both tmp dagstore and source dagstore
 	nd, err := root.GetLinkedProtoNode(ctx, e.tmp, path[0])
-	if ipld.IsNotFound(err) {
+	if ipld.IsNotFound(err) && e.src != nil {
 		nd, err = root.GetLinkedProtoNode(ctx, e.src, path[0])
 	}
 
